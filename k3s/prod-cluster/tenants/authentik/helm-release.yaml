@@ -1,0 +1,66 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: authentik
+  namespace: authentik
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: authentik
+      version: "2024.12.0"
+      sourceRef:
+        kind: HelmRepository
+        name: authentik
+        namespace: authentik
+      interval: 1m
+  values:
+    authentik:
+      # Reference the SOPS-encrypted secret created in secrets/
+      existingSecret:
+        secretName: authentik-secrets
+      email:
+        # Required for flows like password reset; disabled is OK for homelab
+        host: ""
+        port: 587
+        use_tls: false
+        from: "authentik@home"
+
+    # The bootstrap admin user (email/password) is created once on first install.
+    # Set via env vars below or accept the chart defaults and create via the UI later.
+
+    server:
+      replicas: 1
+      ingress:
+        enabled: true
+        ingressClassName: traefik
+        hosts:
+          - host: auth.home
+            paths:
+              - path: /
+                pathType: Prefix
+        tls:
+          - secretName: authentik-tls
+            hosts:
+              - auth.home
+        annotations:
+          cert-manager.io/cluster-issuer: homelab-ca
+          external-dns.alpha.kubernetes.io/hostname: auth.home
+          external-dns.alpha.kubernetes.io/target: 10.1.1.177
+
+    postgresql:
+      enabled: true
+      primary:
+        persistence:
+          enabled: true
+          storageClass: local-path
+          size: 10Gi
+
+    redis:
+      enabled: true
+      master:
+        persistence:
+          enabled: true
+          storageClass: local-path
+          size: 5Gi

@@ -5,6 +5,10 @@ resources:
   - cert-manager/cert-manager.yaml
   - cert-manager/cluster-issuer.yaml
   - external-dns/external-dns.yaml
+  - authentik/namespace.yaml
+  - authentik/helm-repository.yaml
+  - authentik/helm-release.yaml
+  - authentik/secrets.yaml
   - harbor/namespace.yaml
   - harbor/helm-repository.yaml
   - harbor/helm-release.yaml
