@@ -51,6 +51,10 @@ spec:
 
     postgresql:
       enabled: true
+      auth:
+        username: authentik
+        database: authentik
+        existingSecret: authentik-secrets
       primary:
         persistence:
           enabled: true
