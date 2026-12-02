@@ -1,6 +1,3 @@
-# Mozilla SOPS configuration
-# Use your age public key (the string starting with age1...) after generating it.
-# See: https://github.com/getsops/sops
 creation_rules:
   - path_regex: k3s/prod-cluster/tenants/.*/secrets.yaml$
     age: "age1sksdydrfl8a7yuphrq52hfdhutyjrc0p8yqknn733e996pcgj4lsnmk4m5"
