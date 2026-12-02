@@ -36,10 +36,10 @@ spec:
         enabled: true
         ingressClassName: traefik
         hosts:
-          - host: auth.home
-            paths:
-              - path: /
-                pathType: Prefix
+          - auth.home
+        paths:
+          - path: /
+            pathType: Prefix
         tls:
           - secretName: authentik-tls
             hosts:
