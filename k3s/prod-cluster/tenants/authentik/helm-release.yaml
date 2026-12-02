@@ -38,8 +38,8 @@ spec:
         hosts:
           - auth.home
         paths:
-          - path: /
-            pathType: Prefix
+          - /
+        pathType: Prefix
         tls:
           - secretName: authentik-tls
             hosts:
