@@ -87,6 +87,10 @@ spec:
               value: "America/Chicago"
             - name: SSL_CERT_FILE
               value: /config/ssl/homelab-ca.crt
+            - name: REQUESTS_CA_BUNDLE
+              value: /config/ssl/homelab-ca.crt
+            - name: CURL_CA_BUNDLE
+              value: /config/ssl/homelab-ca.crt
           volumeMounts:
             - mountPath: /etc/localtime
               name: tz-config
