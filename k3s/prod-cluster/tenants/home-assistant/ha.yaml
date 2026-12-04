@@ -91,6 +91,9 @@ spec:
               readOnly: true
             - mountPath: /config
               name: ha-data-volume
+            - mountPath: /config/ssl
+              name: homelab-ca
+              readOnly: true
       restartPolicy: Always
       volumes:
         - name: tz-config
@@ -99,6 +102,12 @@ spec:
         - name: ha-data-volume
           persistentVolumeClaim:
             claimName: homeassistant-pvc
+        - name: homelab-ca
+          configMap:
+            name: homelab-ca
+            items:
+              - key: homelab-ca.crt
+                path: homelab-ca.crt
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
